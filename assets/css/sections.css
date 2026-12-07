@@ -177,6 +177,11 @@
 .layer-card b{display:block;font-size:10px;color:var(--text-2);margin-top:9px}
 .layer-card span{display:block;font-size:8px;color:var(--faint);margin-top:2px}
 .layer-card .lc-count{position:absolute;right:10px;top:9px;font-family:var(--mono);font-size:15px;color:var(--acid);letter-spacing:-.5px}
+.family-bar{display:flex;align-items:center;gap:9px;margin:14px 0 8px;padding:7px 11px;border-radius:10px;background:linear-gradient(90deg,rgba(139,92,246,.16),rgba(10,5,18,.28));border:1px solid var(--line-2);border-left:2px solid var(--acid)}
+.family-bar:first-child{margin-top:0}
+.family-bar b{font-size:10px;letter-spacing:.02em;color:var(--text-2)}
+.family-code{font-size:9px;letter-spacing:.14em;color:var(--acid);text-transform:uppercase}
+.family-count{margin-left:auto;font-size:8.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.08em}
 .control-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:10px}
 .control-card{padding:14px;border-radius:14px;background:linear-gradient(155deg,rgba(32,17,52,.66),rgba(10,5,18,.62));border:1px solid var(--line-2);position:relative;overflow:hidden}
 .control-card::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:2px;border-radius:2px;background:linear-gradient(var(--acid),rgba(139,92,246,.2));opacity:.6}

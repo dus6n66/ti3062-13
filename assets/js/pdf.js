@@ -362,21 +362,46 @@
     y = M;
     h1(4, 'Controles NIST SP 800-53 Rev. 5');
     const controles = s.controles || [];
-    h2('Controles seleccionados');
+    const evidencias = s.evidencias || [];
+    const familias = [];
+    controles.forEach((c) => {
+      const f = c.familia || 'Otros controles';
+      if (familias.indexOf(f) === -1) familias.push(f);
+    });
+    h2('Cobertura del marco');
+    kv('Familias cubiertas', String(familias.length) + ' de 20');
+    kv('Controles declarados', String(controles.length));
+    kv('Controles implementados', String(controles.filter((c) => c.estado === 'Implementado').length));
+    para('Se recorren las veinte familias de NIST SP 800-53 Rev. 5 (AC, AT, AU, CA, CM, CP, IA, IR, MA, MP, PE, PL, PM, PS, PT, RA, SA, SC, SI, SR). Cada control declara capa, requerimiento, riesgo mitigado, punto de aplicación, justificación y evidencia verificable. Los controles marcados como parciales corresponden a responsabilidad compartida con el proveedor o a prácticas organizacionales no exigibles en un proyecto individual.', { size: 9 });
+
+    h2('Matriz de controles');
     if (controles.length) {
-      table(['Código', 'Control', 'Capa', 'Requerimiento', 'Estado'],
-        controles.map((c) => [c.codigo, c.nombre, c.capa, c.requerimiento, c.estado]),
-        [20, 74, 28, 30, 22]);
-      controles.forEach((c) => {
-        h2(`${c.codigo} — ${c.nombre}`);
-        kv('Capa', c.capa);
-        kv('Requerimiento asociado', c.requerimiento);
-        kv('Estado', c.estado);
-        kv('Riesgo mitigado', c.riesgo);
-        kv('Punto de aplicación', c.punto);
-        kv('Justificación', c.justificacion);
-      });
+      table(['Código', 'Familia', 'Control', 'Capa', 'Estado'],
+        controles.map((c) => [c.codigo, c.familia, c.nombre, c.capa, c.estado]),
+        [18, 58, 54, 22, 22]);
     } else empty();
+
+    h2('Detalle por control');
+    controles.forEach((c) => {
+      h2(`${c.codigo} — ${c.nombre}`);
+      kv('Familia', c.familia);
+      kv('Capa', c.capa);
+      kv('Requerimiento asociado', c.requerimiento);
+      kv('Estado', c.estado);
+      kv('Riesgo mitigado', c.riesgo);
+      kv('Punto de aplicación', c.punto);
+      kv('Justificación', c.justificacion);
+      kv('Evidencia', c.evidencia);
+    });
+
+    if (evidencias.length) {
+      h2('Evidencias técnicas verificadas');
+      para('Salidas obtenidas durante el despliegue y las pruebas del Portal SOC-13. No contienen llaves, contraseñas, códigos TOTP ni la IP pública completa.', { size: 8.5 });
+      table(['ID', 'Host', 'Comando', 'Salida', 'Control'],
+        evidencias.map((e) => [e.id, e.host, e.comando, e.salida, e.control]),
+        [13, 24, 56, 63, 18],
+        { size: 7.5 });
+    }
 
     h2('Integración por capas');
     ['Identidad', 'Red', 'Aplicación', 'Proveedor'].forEach((capa) => {

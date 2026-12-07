@@ -19,9 +19,9 @@ Aplicación web estática, *local-first* y sin dependencias externas de ejecuci�
 - Planificación con hitos, tareas, roles, responsables, fechas, dependencias, estados y cronograma.
 - Problemática, actores, procesos, necesidades, características y requerimientos RF/RNF.
 - Comparación multicloud con costos, fuentes oficiales, seguridad, disponibilidad, riesgos y decisión.
-- Controles **NIST SP 800-53 Rev. 5** por capa, riesgo mitigado, punto de aplicación y requerimiento.
+- Controles **NIST SP 800-53 Rev. 5** para las **20 familias** del marco (32 controles), con capa, riesgo mitigado, punto de aplicación, justificación y evidencia verificable.
 - Infraestructura AWS: topología VPC-13, Security Groups, UFW, SSH, TOTP, auditd, LUKS y respaldos.
-- Bitácora cronológica con responsables, tareas, controles y evidencias.
+- Bitácora cronológica con responsables, tareas, controles y evidencias, más una tabla de **evidencias técnicas verificadas** (E13–E24) con el comando ejecutado y su salida real.
 - Validación: pruebas P1–P8, hallazgos, análisis CIA, matriz de riesgos y riesgos residuales.
 - Gobierno TI en cinco dimensiones y acciones de mejora.
 - Documento técnico PDF generado **desde los datos actuales**, no desde texto fijo.

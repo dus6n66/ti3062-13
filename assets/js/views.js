@@ -539,16 +539,36 @@
         '<span class="layer-icon">' + I(l.layer === 'Identidad' ? 'fingerprint' : l.layer === 'Red' ? 'network' : l.layer === 'Aplicación' ? 'code' : 'cloud', 14) + '</span>' +
         '<b>' + E(l.layer) + '</b><span>' + l.implemented + ' implementados · ' + TI.pct(l.implemented, l.total) + '%</span></div>';
     }).join('') + '</div>';
-    const controls = '<div class="control-grid">' + S.controls.map(function (c, i) {
-      return '<article class="control-card"><div class="control-head"><div><span class="control-code">' + E(c.codigo) + '</span><h3>' + E(c.nombre) + '</h3></div>' + TI.pill(c.estado) + '</div>' +
-        '<div class="control-body">' +
-          '<div class="control-block"><b>Capa / requerimiento</b><div class="control-tags"><span class="tag">' + E(c.capa) + '</span><span class="tag green">' + E(c.requerimiento) + '</span>' + (c.estado ? '' : '') + '</div></div>' +
-          '<div class="control-block"><b>Riesgo mitigado</b>' + E(c.riesgo) + '</div>' +
-          '<div class="control-block"><b>Punto de aplicación</b>' + E(c.punto) + '</div>' +
-          '<details class="control-details"><summary>Justificación técnica</summary><p>' + E(c.justificacion || 'Sin justificación registrada.') + '</p></details>' +
-          '<div class="control-tags" style="justify-content:flex-end">' + iconBtn('Editar control', 'edit', { col: 'controles', idx: i }) + iconBtn('Eliminar control', 'delete', { col: 'controles', idx: i, icon: 'trash' }) + '</div>' +
-        '</div></article>';
-    }).join('') + '</div>';
+    const famOrder = [];
+    const famMap = {};
+    S.controls.forEach(function (c, i) {
+      const f = c.familia || 'Otros controles';
+      if (!famMap[f]) { famMap[f] = []; famOrder.push(f); }
+      famMap[f].push({ c: c, i: i });
+    });
+    const controls = famOrder.map(function (f) {
+      const partes = f.split(' — ');
+      const code = partes[0] || f;
+      const title = partes.slice(1).join(' — ') || f;
+      return '<div class="family-bar"><span class="family-code mono">' + E(code) + '</span><b>' + E(title) + '</b><span class="family-count">' + famMap[f].length + (famMap[f].length === 1 ? ' control' : ' controles') + '</span></div>' +
+        '<div class="control-grid">' + famMap[f].map(function (it) {
+          const c = it.c, i = it.i;
+          return '<article class="control-card"><div class="control-head"><div><span class="control-code">' + E(c.codigo) + '</span><h3>' + E(c.nombre) + '</h3></div>' + TI.pill(c.estado) + '</div>' +
+            '<div class="control-body">' +
+              '<div class="control-block"><b>Capa / requerimiento</b><div class="control-tags"><span class="tag">' + E(c.capa) + '</span><span class="tag green">' + E(c.requerimiento) + '</span></div></div>' +
+              '<div class="control-block"><b>Riesgo mitigado</b>' + E(c.riesgo) + '</div>' +
+              '<div class="control-block"><b>Punto de aplicación</b>' + E(c.punto) + '</div>' +
+              '<div class="control-block"><b>Evidencia verificable</b>' + E(c.evidencia || 'Sin evidencia registrada.') + '</div>' +
+              '<details class="control-details"><summary>Justificación técnica</summary><p>' + E(c.justificacion || 'Sin justificación registrada.') + '</p></details>' +
+              '<div class="control-tags" style="justify-content:flex-end">' + iconBtn('Editar control', 'edit', { col: 'controles', idx: i }) + iconBtn('Eliminar control', 'delete', { col: 'controles', idx: i, icon: 'trash' }) + '</div>' +
+            '</div></article>';
+        }).join('') + '</div>';
+    }).join('');
+    const evidencias = (TI.state && TI.state.evidencias) || [];
+    const evTable = evidencias.length ? '<div class="table-wrap"><table class="coverage-table"><thead><tr><th>ID</th><th>Host</th><th>Comando ejecutado</th><th>Salida verificada</th><th>Control</th></tr></thead><tbody>' +
+      evidencias.map(function (e) {
+        return '<tr><td><span class="mono" style="color:var(--acid)">' + E(e.id) + '</span></td><td>' + E(e.host) + '</td><td><span class="mono" style="font-size:8.5px">' + E(e.comando) + '</span></td><td>' + E(e.salida) + '</td><td><span class="tag">' + E(e.control) + '</span></td></tr>';
+      }).join('') + '</tbody></table></div>' : empty('Sin evidencias', 'nist');
     const mapping = '<div class="table-wrap"><table class="coverage-table"><thead><tr><th>Capa</th><th>Control</th><th>Riesgo mitigado</th><th>Requerimiento</th><th>Estado</th></tr></thead><tbody>' +
       S.controls.map(function (c, i) {
         return '<tr><td>' + E(c.capa) + '</td><td><span class="mono" style="color:var(--acid)">' + E(c.codigo) + '</span> · ' + E(c.nombre) + '</td><td>' + E(c.riesgo) + '</td><td><span class="tag">' + E(c.requerimiento) + '</span></td><td>' + TI.pill(c.estado) + '</td></tr>';
@@ -561,11 +581,13 @@
       '</div><div class="stack">' +
         card('Matriz de trazabilidad', mapping, { icon: 'link' }) +
         card('Cómo se aplica el marco', '<div class="mini-list">' +
-          '<div class="mini-list-item"><span class="bullet green"></span><span><b style="color:var(--text-2)">AC-6</b> reduce privilegios con grupos, sudoers y GRANT acotado.</span></div>' +
-          '<div class="mini-list-item"><span class="bullet green"></span><span><b style="color:var(--text-2)">IA-2(1)</b> exige ED25519 + TOTP para accesos privilegiados.</span></div>' +
-          '<div class="mini-list-item"><span class="bullet green"></span><span><b style="color:var(--text-2)">SC-7</b> segmenta la red y niega la entrada a bd-13 desde Internet.</span></div>' +
-          '<div class="mini-list-item"><span class="bullet amber"></span><span><b style="color:var(--text-2)">CP-9 / CP-10</b> cubren respaldo y recuperación probada.</span></div>' +
+          '<div class="mini-list-item"><span class="bullet green"></span><span>Se cubren <b style="color:var(--text-2)">20 familias</b> de NIST SP 800-53 Rev. 5 con ' + S.controls.length + ' controles trazados a requerimientos y capa.</span></div>' +
+          '<div class="mini-list-item"><span class="bullet green"></span><span><b style="color:var(--text-2)">AC-6</b> reduce privilegios con grupos, sudoers y GRANT acotado (E19).</span></div>' +
+          '<div class="mini-list-item"><span class="bullet green"></span><span><b style="color:var(--text-2)">IA-2(1)</b> exige ED25519 + TOTP para accesos privilegiados (E28).</span></div>' +
+          '<div class="mini-list-item"><span class="bullet green"></span><span><b style="color:var(--text-2)">SC-7</b> segmenta la red y niega la entrada a bd-13 desde Internet (E17, E18).</span></div>' +
+          '<div class="mini-list-item"><span class="bullet amber"></span><span><b style="color:var(--text-2)">CP-9 / CP-10</b> cubren respaldo y recuperación probada (E06–E09).</span></div>' +
         '</div>', { icon: 'info' }) +
+        card('Evidencias técnicas verificadas', evTable, { icon: 'checkCircle', hint: 'E13–E24 capturadas durante el despliegue del Portal SOC-13 en web-13 y bd-13. Sin llaves, contraseñas ni IP pública completa.' }) +
         card('Resultado de cumplimiento', '<div class="readiness"><div style="flex:0 0 auto">' + ring(TI.pct(S.controlsImpl, S.controls.length), 'Controles', true) + '</div>' +
           '<div class="readiness-copy"><b>' + S.controlsImpl + ' de ' + S.controls.length + ' controles implementados</b><span>' + (S.controlsImpl === S.controls.length ? 'Todos los controles declarados están implementados.' : 'Hay controles parciales o planificados.') + '</span></div></div>' +
           '<div class="mini-list">' + S.layers.map(function (l) { return '<div class="mini-list-item"><span class="bullet green"></span><span>' + E(l.layer) + ': ' + l.implemented + '/' + l.total + ' implementados</span></div>'; }).join('') + '</div>', { icon: 'checkCircle' }) +

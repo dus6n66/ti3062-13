@@ -81,7 +81,7 @@
     { id: 'planificacion', label: 'Planificación', kicker: 'Gestión del proyecto', title: 'Planificación y ejecución', icon: 'calendar', subtitle: 'Hitos, tareas, responsables, dependencias y avance del proyecto.' },
     { id: 'problematica', label: 'Problemática', kicker: 'Análisis del caso', title: 'Problemática y requerimientos', icon: 'alert', subtitle: 'Contexto, actores, procesos, necesidades, características y requerimientos RF/RNF.' },
     { id: 'cloud', label: 'Análisis cloud', kicker: 'Decisión de arquitectura', title: 'Alternativas cloud y multicloud', icon: 'cloud', subtitle: 'Comparación de proveedores, costos, seguridad, disponibilidad y justificación.' },
-    { id: 'nist', label: 'Controles NIST', kicker: 'Marco de seguridad', title: 'Controles NIST SP 800-53 Rev. 5', icon: 'shield', subtitle: 'Controles por capa, riesgo mitigado, punto de aplicación y requerimiento asociado.' },
+    { id: 'nist', label: 'Controles NIST', kicker: 'Marco de seguridad', title: 'Controles NIST SP 800-53 Rev. 5', icon: 'shield', subtitle: 'Las 20 familias del marco, con capa, requerimiento, riesgo mitigado, justificación y evidencia verificable.' },
     { id: 'infraestructura', label: 'Infraestructura', kicker: 'Implementación AWS', title: 'Infraestructura y endurecimiento', icon: 'server', subtitle: 'Topología VPC-13, Security Groups, identidades, UFW, auditd, LUKS y respaldos.' },
     { id: 'bitacora', label: 'Bitácora', kicker: 'Evidencias', title: 'Bitácora de implementación', icon: 'book', subtitle: 'Registro cronológico de configuraciones, responsables, controles y evidencias.' },
     { id: 'validacion', label: 'Validación', kicker: 'Pruebas y cierre', title: 'Validación y cierre', icon: 'target', subtitle: 'Pruebas P1–P8, hallazgos, análisis CIA y riesgos residuales.' },
@@ -324,7 +324,7 @@
     caso: { nombre: '', descripcion: '', stack: '', url: '', tablas: [], relacion: '', funcionalidades: [], seguridad: [], despliegue: [] },
     requerimientos: [], cloud: { criterios: [], proveedores: [], seleccion: '', justificacion: '' },
     infra: { topologia: '', zona: '', justificacionZona: '', sg: [], ufw: { web: [], bd: [] }, endurecimiento: [], identidades: [], respaldos: {}, disponibilidad: '', evidencias: [] },
-    controles: [], bitacora: [], pruebas: [], hallazgos: [], cia: [], riesgos: [], gobierno: [], mejoras: []
+    controles: [], evidencias: [], bitacora: [], pruebas: [], hallazgos: [], cia: [], riesgos: [], gobierno: [], mejoras: []
   };
 
   TI.normalize = function (raw) {
@@ -352,6 +352,7 @@
     out.hitos = out.hitos || [];
     out.requerimientos = out.requerimientos || [];
     out.controles = out.controles || [];
+    out.evidencias = out.evidencias || [];
     out.bitacora = out.bitacora || [];
     out.pruebas = out.pruebas || [];
     out.hallazgos = out.hallazgos || [];
