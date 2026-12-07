@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Portal SOC-13{% endblock %}</title>
+  <meta name="description" content="Portal SOC-13: registro de activos e incidentes de seguridad de la unidad académica.">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><span></span><span></span><span></span></div>
+  <header class="top">
+    <a class="brand" href="{{ url_for('index') }}">
+      <span class="mark">13</span>
+      <span class="brand-text"><b>Portal SOC-13</b><small>Incidentes y Activos TI</small></span>
+    </a>
+    <nav aria-label="Navegación principal">
+      <a href="{{ url_for('index') }}#activos">Activos</a>
+      <a href="{{ url_for('index') }}#incidentes">Incidentes</a>
+      <a href="{{ url_for('health') }}">Estado</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flashes" role="status">
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="foot">
+    <span>TI3062 · Proyecto Integrador · NN 13</span>
+    <span>web-13 · Nginx + Gunicorn + Flask · bd-13 · MariaDB</span>
+    <span>Datos personales tratados con mínimo privilegio</span>
+  </footer>
+</body>
+</html>

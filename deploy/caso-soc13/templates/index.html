@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% block title %}Portal SOC-13 — Incidentes y Activos TI{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <span class="kicker">Aplicación del caso · NN 13</span>
+    <h1>Incidentes y activos en una sola fuente de verdad</h1>
+    <p>Registra el activo afectado, vincula cada incidente y actualiza su estado. La información vive en MariaDB, en la subred privada, sin exposición directa a Internet.</p>
+  </div>
+  <div class="hero-stats">
+    <div><b>{{ stats.total }}</b><span>Incidentes</span></div>
+    <div><b>{{ stats.abiertos }}</b><span>Abiertos</span></div>
+    <div><b>{{ activos|length }}</b><span>Activos</span></div>
+  </div>
+</section>
+
+{% if db_error %}
+  <div class="flash error" role="alert">{{ db_error }}</div>
+{% endif %}
+
+<section class="grid">
+  <article class="panel" id="activos">
+    <header><div><span class="label">Paso 1</span><h2>Registrar activo</h2></div><span class="badge">activos</span></header>
+    <form method="post" action="{{ url_for('crear_activo') }}" autocomplete="off">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <div class="form-grid">
+        <label>Código único
+          <input name="codigo" required maxlength="24" pattern="[A-Za-z0-9_-]{3,24}" placeholder="SRV-WEB-13">
+        </label>
+        <label>Nombre
+          <input name="nombre" required maxlength="120" placeholder="Servidor web principal">
+        </label>
+        <label>Tipo
+          <select name="tipo" required>
+            {% for t in tipos %}<option value="{{ t }}">{{ t }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>Criticidad
+          <select name="criticidad" required>
+            {% for c in criticidades %}<option value="{{ c }}"{% if c == 'Media' %} selected{% endif %}>{{ c }}</option>{% endfor %}
+          </select>
+        </label>
+        <label class="wide">Responsable
+          <input name="responsable" maxlength="120" placeholder="admin13">
+        </label>
+      </div>
+      <button class="btn primary" type="submit">Guardar activo</button>
+    </form>
+  </article>
+
+  <article class="panel" id="incidentes">
+    <header><div><span class="label">Paso 2</span><h2>Registrar incidente</h2></div><span class="badge green">incidentes</span></header>
+    {% if activos %}
+    <form method="post" action="{{ url_for('crear_incidente') }}" autocomplete="off">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <div class="form-grid">
+        <label class="wide">Activo afectado
+          <select name="id_activo" required>
+            <option value="">Selecciona un activo</option>
+            {% for a in activos %}<option value="{{ a.id_activo }}">{{ a.codigo }} · {{ a.nombre }} ({{ a.criticidad }})</option>{% endfor %}
+          </select>
+        </label>
+        <label class="wide">Título
+          <input name="titulo" required minlength="5" maxlength="160" placeholder="Acceso no autorizado al servidor web">
+        </label>
+        <label class="wide">Descripción
+          <textarea name="descripcion" maxlength="2000" rows="3" placeholder="Qué ocurrió, cuándo y qué evidencia existe."></textarea>
+        </label>
+        <label>Severidad
+          <select name="severidad" required>
+            {% for s in severidades %}<option value="{{ s }}"{% if s == 'Media' %} selected{% endif %}>{{ s }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>Estado
+          <select name="estado" required>
+            {% for e in estados %}<option value="{{ e }}">{{ e }}</option>{% endfor %}
+          </select>
+        </label>
+        <label class="wide">Reportado por
+          <input name="reportado_por" maxlength="120" placeholder="dev13">
+        </label>
+      </div>
+      <button class="btn primary" type="submit">Guardar incidente</button>
+    </form>
+    {% else %}
+      <div class="empty">Primero registra al menos un activo para poder asociarle incidentes.</div>
+    {% endif %}
+  </article>
+</section>
+
+<section class="panel list-panel">
+  <header>
+    <div><span class="label">Listado</span><h2>Incidentes registrados</h2></div>
+    <span class="badge">{{ incidentes|length }} visibles</span>
+  </header>
+  <form class="filters" method="get" action="{{ url_for('index') }}">
+    <input type="search" name="q" value="{{ q }}" placeholder="Buscar por título, activo o descripción…">
+    <select name="estado" aria-label="Filtrar por estado">
+      <option value="">Todos los estados</option>
+      {% for e in estados %}<option value="{{ e }}"{% if e == estado %} selected{% endif %}>{{ e }}</option>{% endfor %}
+    </select>
+    <select name="severidad" aria-label="Filtrar por severidad">
+      <option value="">Todas las severidades</option>
+      {% for s in severidades %}<option value="{{ s }}"{% if s == severidad %} selected{% endif %}>{{ s }}</option>{% endfor %}
+    </select>
+    <button class="btn" type="submit">Filtrar</button>
+    <a class="btn ghost" href="{{ url_for('index') }}#incidentes">Limpiar</a>
+  </form>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>ID</th><th>Incidente</th><th>Activo</th><th>Severidad</th><th>Estado</th><th>Reportado por</th><th>Fecha</th><th>Cambiar estado</th></tr></thead>
+      <tbody>
+      {% for i in incidentes %}
+        <tr>
+          <td class="mono">INC-{{ "%04d"|format(i.id_incidente) }}</td>
+          <td><b>{{ i.titulo }}</b>{% if i.descripcion %}<span class="sub">{{ i.descripcion }}</span>{% endif %}</td>
+          <td><span class="tag">{{ i.codigo }}</span><span class="sub">{{ i.activo_nombre }}</span></td>
+          <td><span class="pill sev-{{ i.severidad|lower|replace('í','i') }}">{{ i.severidad }}</span></td>
+          <td><span class="pill est-{{ i.estado|lower|replace('á','a')|replace(' ','-') }}">{{ i.estado }}</span></td>
+          <td>{{ i.reportado_por }}</td>
+          <td class="nowrap">{{ i.creado_en.strftime('%Y-%m-%d %H:%M') if i.creado_en else '—' }}</td>
+          <td>
+            <form class="inline" method="post" action="{{ url_for('cambiar_estado', id_incidente=i.id_incidente) }}">
+              <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+              <select name="estado" aria-label="Nuevo estado para INC-{{ '%04d'|format(i.id_incidente) }}">
+                {% for e in estados %}<option value="{{ e }}"{% if e == i.estado %} selected{% endif %}>{{ e }}</option>{% endfor %}
+              </select>
+              <button class="btn small" type="submit">Actualizar</button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="8"><div class="empty">Aún no hay incidentes. Registra el primero con el formulario superior.</div></td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel split">
+  <div>
+    <span class="label">Resumen</span><h2>Incidentes por severidad</h2>
+    <div class="bars">
+      {% set sev_map = {} %}
+      {% for s in stats.severidad %}{% set _ = sev_map.update({s.severidad: s.n}) %}{% endfor %}
+      {% for s in severidades %}
+        <div class="bar-row"><span>{{ s }}</span><div class="bar"><i style="width:{{ ((sev_map.get(s, 0) / (stats.total or 1)) * 100)|round(1) }}%"></i></div><b>{{ sev_map.get(s, 0) }}</b></div>
+      {% endfor %}
+    </div>
+  </div>
+  <div>
+    <span class="label">Resumen</span><h2>Incidentes por estado</h2>
+    <div class="bars">
+      {% set est_map = {} %}
+      {% for e in stats.estado %}{% set _ = est_map.update({e.estado: e.n}) %}{% endfor %}
+      {% for e in estados %}
+        <div class="bar-row"><span>{{ e }}</span><div class="bar green"><i style="width:{{ ((est_map.get(e, 0) / (stats.total or 1)) * 100)|round(1) }}%"></i></div><b>{{ est_map.get(e, 0) }}</b></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

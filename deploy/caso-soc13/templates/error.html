@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ codigo }} · Portal SOC-13{% endblock %}
+{% block content %}
+<section class="panel error-panel">
+  <span class="label">Error {{ codigo }}</span>
+  <h1>{{ mensaje }}</h1>
+  <p>Vuelve al listado principal para continuar operando. Si el problema persiste, revisa el estado del servicio y la conexión con MariaDB.</p>
+  <a class="btn primary" href="{{ url_for('index') }}">Volver al Portal SOC-13</a>
+</section>
+{% endblock %}
