@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07030d">
+  <title>TI3062 · Proyecto Integrador — NN 13</title>
+  <meta name="description" content="Sistema web de gestión, planificación y generación del documento técnico del Proyecto Integrador TI3062. Infraestructura AWS segura, controles NIST, evidencias y validación. NN 13.">
+  <meta property="og:title" content="TI3062 · Proyecto Integrador — NN 13">
+  <meta property="og:description" content="Panel de control, planificación, controles NIST, validación y documento técnico generado desde los datos.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+    <div class="grid-overlay"></div>
+    <div class="noise"></div>
+  </div>
+
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="Navegación del proyecto">
+      <div class="sidebar-head">
+        <a class="brand" href="#resumen" data-nav="resumen" aria-label="Ir al resumen">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44" fill="none">
+              <path d="M22 3.5 38.5 12v20L22 40.5 5.5 32V12L22 3.5Z" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M22 9.5 33 15v14L22 34.5 11 29V15L22 9.5Z" stroke="currentColor" stroke-width="1" opacity=".55"/>
+              <text x="22" y="27.5" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">13</text>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <b>TI3062</b>
+            <small>Proyecto Integrador</small>
+          </span>
+        </a>
+        <button class="icon-btn sidebar-close" type="button" data-action="close-menu" aria-label="Cerrar menú">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="profile-card">
+        <span class="avatar" aria-hidden="true">DO</span>
+        <div class="profile-copy">
+          <b>Dusan Ocaranza</b>
+          <span>Ingeniería en Informática</span>
+        </div>
+        <span class="nn-tag">NN 13</span>
+      </div>
+
+      <nav class="nav" id="nav-list" aria-label="Secciones del sistema"></nav>
+
+      <div class="side-progress" id="side-progress"></div>
+
+      <div class="sidebar-foot">
+        <div class="side-links">
+          <a href="https://github.com/dus6n66/ti3062-13" target="_blank" rel="noopener">
+            <span class="dot"></span> GitHub
+          </a>
+          <a href="https://ti3062-13.pages.dev" target="_blank" rel="noopener">
+            <span class="dot dot-green"></span> Live
+          </a>
+        </div>
+        <span class="version">LOCAL-FIRST · v1.0 · 2026</span>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" type="button" data-action="open-menu" aria-label="Abrir menú">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+
+        <div class="topbar-title">
+          <span id="topbar-kicker">Panel de control</span>
+          <h1 id="topbar-title">Resumen</h1>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="search-trigger" type="button" data-action="open-search" aria-label="Buscar en el proyecto">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.2 4.2"/></svg>
+            <span>Buscar</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <span class="status-chip" id="save-status"><i></i> Local-first</span>
+          <button class="btn ghost btn-icon" type="button" data-action="export-json" title="Exportar JSON" aria-label="Exportar JSON">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg>
+          </button>
+          <button class="btn primary" type="button" data-action="generate-pdf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5"/><path d="M6 3h8l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M8 13h8M8 17h5"/></svg>
+            <span>Generar PDF</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="view" class="view" tabindex="-1"></main>
+
+      <footer class="site-footer">
+        <span>TI3062 · Evaluación 4 · Proyecto Integrador de Seguridad</span>
+        <span class="foot-mid">Dusan Ocaranza · NN 13 · La Serena</span>
+        <span>Datos guardados en tu navegador · PDF generado localmente</span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="mobile-backdrop" id="mobile-backdrop" data-action="close-menu"></div>
+  <div id="modal-root"></div>
+  <div id="search-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+  <input type="file" id="import-file" accept="application/json,.json" hidden>
+
+  <script src="assets/js/jspdf.umd.min.js" defer></script>
+  <script src="assets/js/seed.js" defer></script>
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/views.js" defer></script>
+  <script src="assets/js/pdf.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

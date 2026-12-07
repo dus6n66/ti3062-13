@@ -1,0 +1,33 @@
+# Secretos y credenciales
+*.pem
+*.ppk
+*.key
+*.p12
+*.pfx
+.env
+.env.*
+!.env.example
+*.secret
+*.token
+
+# Entornos y dependencias
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+node_modules/
+.cache/
+
+# Artefactos de empaquetado y pruebas locales
+dist/
+_pdftest.html
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+*.tmp
