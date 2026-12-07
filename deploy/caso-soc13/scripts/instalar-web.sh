@@ -34,9 +34,13 @@ if ! command -v python3 >/dev/null 2>&1; then
   apt-get update
   apt-get install -y python3
 fi
-if ! python3 -m venv --help >/dev/null 2>&1; then
-  apt-get update
-  apt-get install -y python3-venv
+if ! python3 -m venv --help >/dev/null 2>&1 || ! python3 -c "import ensurepip" >/dev/null 2>&1; then
+  if command -v apt-get >/dev/null 2>&1; then
+    apt-get update
+    DEBIAN_FRONTEND=noninteractive apt-get install -y python3-venv python3-pip
+  elif command -v dnf >/dev/null 2>&1; then
+    dnf install -y python3-pip
+  fi
 fi
 
 echo "[2/7] Copiando aplicación..."
@@ -49,11 +53,21 @@ cp -a "${SRC}/static" "${APP_DIR}/static"
 chown -R www-data:www-data "${APP_DIR}"
 
 echo "[3/7] Creando entorno virtual e instalando dependencias..."
+rm -rf "${APP_DIR}/venv"
+python3 -m venv "${APP_DIR}/venv"
 if [[ ! -x "${APP_DIR}/venv/bin/python" ]]; then
-  python3 -m venv "${APP_DIR}/venv"
+  echo "No se pudo crear el entorno virtual en ${APP_DIR}/venv." >&2
+  exit 1
 fi
-"${APP_DIR}/venv/bin/pip" install --quiet --upgrade pip
-"${APP_DIR}/venv/bin/pip" install --quiet -r "${APP_DIR}/requirements.txt"
+if ! "${APP_DIR}/venv/bin/python" -m pip --version >/dev/null 2>&1; then
+  "${APP_DIR}/venv/bin/python" -m ensurepip --upgrade >/dev/null 2>&1 || true
+fi
+if ! "${APP_DIR}/venv/bin/python" -m pip --version >/dev/null 2>&1; then
+  echo "El entorno virtual no tiene pip. Instala python3-venv y reintenta." >&2
+  exit 1
+fi
+"${APP_DIR}/venv/bin/python" -m pip install --quiet --upgrade pip
+"${APP_DIR}/venv/bin/python" -m pip install --quiet -r "${APP_DIR}/requirements.txt"
 chown -R www-data:www-data "${APP_DIR}"
 
 echo "[4/7] Escribiendo variables de entorno protegidas..."
