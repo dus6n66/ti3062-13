@@ -1183,14 +1183,14 @@ window.SEED_DATA = {
       "imagen": ""
     },
     {
-      "fecha": "2026-12-05",
+      "fecha": "2026-12-07",
       "instancia": "Sistema de gestión",
       "titulo": "Generación del documento técnico y publicación",
-      "descripcion": "Se generó el documento PDF desde los datos del sistema, se exportó data/proyecto-13.json al repositorio y se publicó el sistema en Cloudflare Pages. Se verificó que al modificar un dato y regenerar el PDF, el cambio se refleja sin textos fijos.",
+      "descripcion": "Se generó el documento PDF desde los datos del sistema, se publicó el repositorio público en GitHub y se desplegó el sistema en Cloudflare Pages conectado a la rama main. Se verificó que al modificar un dato y regenerar el PDF, el cambio se refleja sin textos fijos.",
       "responsable": "dev13",
       "tarea": "T19",
       "control": "CM-6",
-      "evidencia": "PDF generado y captura de la URL https://ti3062-13.pages.dev operativa.",
+      "evidencia": "PDF generado; repositorio https://github.com/dus6n66/ti3062-13 y sitio https://ti3062-13.pages.dev operativos (HTTP 200).",
       "imagen": ""
     },
     {
