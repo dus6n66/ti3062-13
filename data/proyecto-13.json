@@ -315,7 +315,7 @@
     "nombre": "Portal SOC-13 — Incidentes y Activos TI",
     "descripcion": "Aplicación web dinámica desplegada en web-13 que permite registrar activos TI y los incidentes asociados, listar los casos almacenados en MariaDB y actualizar su estado. Reemplaza las planillas compartidas por una fuente única de verdad con relación 1:N entre activos e incidentes.",
     "stack": "Ubuntu Server 24.04 LTS · Nginx · Gunicorn · Flask 3 · MariaDB 10.11 · Python 3.12",
-    "url": "https://54.83.•••.•••",
+    "url": "http://54.83.•••.•••",
     "tablas": [
       {
         "nombre": "activos",
@@ -400,9 +400,9 @@
     {
       "id": "RNF-01",
       "tipo": "No funcional — Seguridad",
-      "descripcion": "Toda comunicación con la aplicación web debe realizarse por HTTPS y la base de datos no debe ser accesible desde Internet.",
-      "criterio": "nmap externo no descubre 3306; bd-13 no tiene IP pública ni ruta a Internet; HTTP redirige a HTTPS.",
-      "control": "SC-7"
+      "descripcion": "El sistema de gestión debe servirse por HTTPS y la base de datos no debe ser accesible desde Internet. En el laboratorio AWS, la aplicación del caso se publica por HTTP/80 porque la IP elástica no cuenta con dominio ni certificado TLS; la desviación se registra en HL-07.",
+      "criterio": "nmap externo no descubre 3306; bd-13 sin IP pública ni ruta a Internet; el sistema de gestión responde por HTTPS en Cloudflare Pages y la app del caso solo expone 80/TCP.",
+      "control": "SC-7 / SC-8"
     },
     {
       "id": "RNF-02",
@@ -535,8 +535,8 @@
     "zona": "us-east-1a",
     "justificacionZona": "La zona us-east-1a ofrece disponibilidad de instancias t3.micro dentro de la cuota de AWS Academy, baja latencia desde La Serena para la demostración y separación lógica de subredes. Se reconoce el riesgo de zona única y se mitiga con snapshots EBS, respaldo diario y un procedimiento de reconstrucción documentado; una segunda zona requiere un balanceador y cuotas no disponibles en el laboratorio.",
     "sg": [
-      "sg-web-13 · entrada 80/TCP desde 0.0.0.0/0 — publicación HTTP con redirección a HTTPS.",
-      "sg-web-13 · entrada 443/TCP desde 0.0.0.0/0 — aplicación web segura.",
+      "sg-web-13 · entrada 80/TCP desde 0.0.0.0/0 · publicación de la app del caso en el laboratorio.",
+      "sg-web-13 · entrada 443/TCP desde 0.0.0.0/0 · puerto previsto para HTTPS; sin listener en el laboratorio por falta de dominio y certificado (HL-07).",
       "sg-web-13 · entrada 22/TCP desde la IP de administración del estudiante/32 — administración SSH.",
       "sg-web-13 · salida 3306/TCP hacia sgbd-13 — conexión de la aplicación a MariaDB.",
       "sg-web-13 · salida 80/443/TCP hacia 0.0.0.0/0 — actualizaciones y respuestas HTTP.",
@@ -1224,19 +1224,30 @@
       "control": "SI-10 / IR-4",
       "evidencia": "E21 POST sin CSRF devuelve 400; E22 activo e incidente visibles en el listado y filtro por estado operativo.",
       "imagen": ""
+    },
+    {
+      "fecha": "2026-12-07",
+      "instancia": "Sistema de gestión",
+      "titulo": "Corrección de coherencia entre RNF-01, Security Groups y P1",
+      "descripcion": "Se contrastó la documentación con el estado real del despliegue: el Portal responde 200 OK por 80/TCP y el puerto 443 no tiene listener. Se ajustaron RNF-01, las reglas de sg-web-13 y la prueba P1, y se registró la desviación HL-07 con su acción de mejora.",
+      "responsable": "audit13",
+      "tarea": "T16",
+      "control": "SC-8",
+      "evidencia": "Salida de curl -I con HTTP/1.1 200 OK y Test-NetConnection al puerto 443 sin conexión.",
+      "imagen": ""
     }
   ],
   "pruebas": [
     {
       "id": "P1",
       "fecha": "2026-11-26",
-      "objetivo": "Verificar el acceso al Portal SOC-13 desde Internet por HTTP/HTTPS y la persistencia en base de datos.",
-      "comando": "curl -I https://54.83.•••.•••/ ; curl -s https://54.83.•••.•••/incidentes ; navegador: alta de incidente y recarga del listado",
+      "objetivo": "Verificar el acceso al Portal SOC-13 desde Internet por HTTP/80 y la persistencia en base de datos.",
+      "comando": "curl -I http://54.83.•••.•••/ ; curl -s http://54.83.•••.•••/ ; navegador: alta de incidente y recarga del listado",
       "esperado": "HTTP 200/301, formulario operativo y el incidente insertado aparece en el listado y en la tabla incidentes.",
-      "obtenido": "HTTP/1.1 301 Moved Permanently hacia HTTPS; el incidente INC-0013 quedó registrado y visible tras recargar la página.",
+      "obtenido": "HTTP/1.1 200 OK desde 80/TCP; el incidente de prueba quedó registrado y visible tras recargar el listado.",
       "resultado": "Aprobada",
       "control": "SC-7",
-      "evidencia": "Captura del navegador con el listado y SELECT COUNT(*) FROM incidentes en bd-13.",
+      "evidencia": "Captura del navegador con el listado y SELECT COUNT(*) FROM incidentes en bd-13; salida de curl mostrando 200 OK en 80/TCP.",
       "imagen": ""
     },
     {
@@ -1372,6 +1383,14 @@
       "requerimiento": "RNF-02",
       "control": "IA-2(1)",
       "accion": "Se habilitó UsePAM yes, se ajustó AuthenticationMethods publickey,keyboard-interactive y se reejecutó P6 hasta obtener el rechazo sin código."
+    },
+    {
+      "id": "HL-07",
+      "clasificacion": "Desviación",
+      "descripcion": "La app del caso se publica por HTTP/80 porque la IP elástica del laboratorio no tiene dominio ni certificado TLS; el Security Group permite 443 pero no existe listener en ese puerto.",
+      "requerimiento": "RNF-01",
+      "control": "SC-8",
+      "accion": "Se documenta la desviación y se compensa con mínimo privilegio, ausencia de datos personales reales y HTTPS en el sistema de gestión publicado en Cloudflare Pages. Mejora: publicar la app del caso detrás de un dominio con certificado gestionado."
     }
   ],
   "cia": [
