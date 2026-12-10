@@ -120,8 +120,8 @@ ti3062-13/
 | web-13 | `10.13.1.30` · Nginx · Portal SOC-13 |
 | bd-13 | `10.13.2.180` · MariaDB · sin IP pública |
 | Security Groups | `sg-web-13` y `sgbd-13` |
-| Usuarios | `admin13`, `dev13`, `audit13` |
-| Grupos | `administracion`, `desarrollo`, `auditoria` |
+| Usuarios | `admin13` (habilitado en sshd), `ubuntu` (AMI, login bloqueado), `app13` (base de datos) |
+| Cuentas por rol | `dev13` y `audit13` previstas en el diseño, no habilitadas en `AllowUsers` (ver HL-08) |
 | Base de datos | `ti3062_13` |
 | Usuario de aplicación | `app13` |
 | Respaldo | `/respaldos` LUKS · cron diario · RPO 24 h · RTO 4 h |
