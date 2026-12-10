@@ -177,9 +177,9 @@
       if (!dataUrl) return;
       try {
         const props = doc.getImageProperties(dataUrl);
-        let w = Math.min(CW, 150);
+        let w = Math.min(CW, 168);
         let h = (props.height * w) / props.width;
-        if (h > 90) { h = 90; w = (props.width * h) / props.height; }
+        if (h > 112) { h = 112; w = (props.width * h) / props.height; }
         need(h + 10);
         doc.addImage(dataUrl, 'JPEG', M, y, w, h);
         y += h + 3;
@@ -497,8 +497,10 @@
     y = M;
     h1(6, 'Validación y hallazgos');
     const pruebas = s.pruebas || [];
-    const ok = pruebas.filter((p) => p.resultado === 'Aprobada').length;
-    para(`Pruebas ejecutadas: ${pruebas.length} · Aprobadas: ${ok} · Fallidas: ${pruebas.length - ok}.`);
+    const ok = pruebas.filter((p) => /^Aprobada/.test(p.resultado || '')).length;
+    const obs = pruebas.filter((p) => /observaci/i.test(p.resultado || '')).length;
+    const fall = pruebas.filter((p) => /^Rechazada|^Fallida/.test(p.resultado || '')).length;
+    para(`Pruebas ejecutadas: ${pruebas.length} · Aprobadas: ${ok} (${obs} con observación) · Fallidas: ${fall}.`);
     h2('Resumen de pruebas');
     if (pruebas.length) {
       table(['ID', 'Objetivo', 'Resultado', 'Control NIST'],
