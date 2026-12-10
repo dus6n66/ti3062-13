@@ -36,11 +36,11 @@ lsblk -f 2>/dev/null
 sep "MARIADB: USUARIO DE APLICACION (app13)"
 set -a; . /etc/soc13/app.env; set +a
 mysql -h "$DB_HOST" -P "${DB_PORT:-3306}" -u "$DB_USER" -p"$DB_PASSWORD" "$DB_NAME" \
-  -e "SELECT COUNT(*) AS total_incidentes FROM incidentes; SELECT id,codigo,titulo,estado FROM incidentes ORDER BY id;" 2>&1
+  -e "SELECT COUNT(*) AS total_incidentes FROM incidentes; SELECT id_incidente,id_activo,titulo,estado FROM incidentes ORDER BY id_incidente;" 2>&1
 
 sep "MARIADB: app13 INTENTA BORRAR (debe fallar por privilegios)"
 mysql -h "$DB_HOST" -u "$DB_USER" -p"$DB_PASSWORD" "$DB_NAME" \
-  -e "DELETE FROM incidentes WHERE codigo='INC-0002';" 2>&1
+  -e "DELETE FROM incidentes WHERE id_incidente=2;" 2>&1
 
 sep "ACCESO A bd-13 POR SSH"
 ls -l /root/.ssh /home/admin13/.ssh 2>&1
@@ -52,6 +52,6 @@ done
 
 sep "BORRADO EN bd-13 (si hay acceso root sin clave)"
 ssh -o BatchMode=yes -o ConnectTimeout=6 -o StrictHostKeyChecking=no admin13@10.13.2.180 \
-  "sudo -n mysql -e \"DELETE FROM ti3062_13.incidentes WHERE codigo='INC-0002'; SELECT COUNT(*) AS total FROM ti3062_13.incidentes;\"" 2>&1
+  "sudo -n mysql -e \"DELETE FROM ti3062_13.incidentes WHERE id_incidente=2; SELECT COUNT(*) AS total FROM ti3062_13.incidentes;\"" 2>&1
 
 sep "FIN"

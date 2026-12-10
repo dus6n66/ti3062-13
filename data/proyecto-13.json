@@ -315,7 +315,7 @@
     "nombre": "Portal SOC-13 — Incidentes y Activos TI",
     "descripcion": "Aplicación web dinámica desplegada en web-13 que permite registrar activos TI y los incidentes asociados, listar los casos almacenados en MariaDB y actualizar su estado. Reemplaza las planillas compartidas por una fuente única de verdad con relación 1:N entre activos e incidentes.",
     "stack": "Ubuntu Server 24.04 LTS · Nginx · Gunicorn · Flask 3 · MariaDB 10.11 · Python 3.12",
-    "url": "http://54.83.•••.•••",
+    "url": "http://3.94.•••.•••",
     "tablas": [
       {
         "nombre": "activos",
@@ -531,7 +531,7 @@
     "justificacion": "Se selecciona AWS porque cumple RNF-01 con una subred privada sin ruta a Internet y Security Groups que referencian grupos, RNF-02 mediante endurecimiento de SO, llaves ED25519 y TOTP sobre SSH, y RNF-04/RNF-05 con snapshots EBS y respaldos cifrados en LUKS. Además, es el único proveedor cubierto sin costo por la asignatura, lo que elimina el riesgo económico y de continuidad para la defensa. Azure y GCP ofrecen controles equivalentes o superiores —MFA administrado, cifrado nativo y auditoría cloud—, pero exigen una suscripción de pago y no están integrados con el laboratorio. La limitación de AWS (sin IAM, CloudTrail ni cifrado nativo de EBS) se compensa aplicando los controles de identidad, auditoría y cifrado a nivel de sistema operativo, tal como autoriza la pauta."
   },
   "infra": {
-    "topologia": "VPC-13 (10.13.0.0/16) con dos subredes en la zona us-east-1a. La subred pública 10.13.1.0/24 tiene ruta 0.0.0.0/0 hacia IGW-13 y aloja web-13 (Ubuntu Server, IP privada 10.13.1.30, IP pública 54.83.•••.••• enmascarada), que publica el Portal SOC-13 con Nginx en 80/TCP (443 previsto, sin listener en el laboratorio; HL-07). La subred privada 10.13.2.0/24 tiene una tabla de rutas solo local, sin ruta a Internet y con asignación automática de IP pública deshabilitada; aloja bd-13 (Ubuntu Server, 10.13.2.180) con MariaDB escuchando únicamente en su IP privada. La única ruta hacia la base es web-13 → bd-13 por 3306, autorizada por referencia al Security Group sg-web-13. La zona us-east-1a se eligió por disponibilidad de t3.micro, menor latencia para la defensa y coherencia con el laboratorio, asumiendo el riesgo residual de un único punto de falla de infraestructura.",
+    "topologia": "VPC-13 (10.13.0.0/16) con dos subredes en la zona us-east-1a. La subred pública 10.13.1.0/24 tiene ruta 0.0.0.0/0 hacia IGW-13 y aloja web-13 (Ubuntu Server, IP privada 10.13.1.30, IP pública 3.94.•••.••• enmascarada), que publica el Portal SOC-13 con Nginx en 80/TCP (443 previsto, sin listener en el laboratorio; HL-07). La subred privada 10.13.2.0/24 tiene una tabla de rutas solo local, sin ruta a Internet y con asignación automática de IP pública deshabilitada; aloja bd-13 (Ubuntu Server, 10.13.2.180) con MariaDB escuchando únicamente en su IP privada. La única ruta hacia la base es web-13 → bd-13 por 3306, autorizada por referencia al Security Group sg-web-13. La zona us-east-1a se eligió por disponibilidad de t3.micro, menor latencia para la defensa y coherencia con el laboratorio, asumiendo el riesgo residual de un único punto de falla de infraestructura.",
     "zona": "us-east-1a",
     "justificacionZona": "La zona us-east-1a ofrece disponibilidad de instancias t3.micro dentro de la cuota de AWS Academy, baja latencia desde La Serena para la demostración y separación lógica de subredes. Se reconoce el riesgo de zona única y se mitiga con snapshots EBS, respaldo diario y un procedimiento de reconstrucción documentado; una segunda zona requiere un balanceador y cuotas no disponibles en el laboratorio.",
     "sg": [
@@ -1313,7 +1313,7 @@
       "id": "P6",
       "fecha": "2026-12-10",
       "objetivo": "Comprobar que el acceso administrativo exige el segundo factor TOTP.",
-      "comando": "ssh -i ~/.ssh/id_ed25519_admin13 admin13@54.83.•••.••• (sin ingresar código TOTP)",
+      "comando": "ssh -i ~/.ssh/id_ed25519_admin13 admin13@3.94.•••.••• (sin ingresar código TOTP)",
       "esperado": "El acceso se rechaza al no entregar un código válido de 6 dígitos.",
       "obtenido": "authenticationmethods publickey,keyboard-interactive y AllowUsers admin13: la sesión exige llave, segundo factor TOTP y contraseña. Sin el código válido el acceso se rechaza.",
       "resultado": "Aprobada",
@@ -1576,7 +1576,7 @@
       "id": "E15",
       "fecha": "2026-12-07",
       "host": "Internet",
-      "comando": "curl -I http://54.83.•••.•••/",
+      "comando": "curl -I http://3.94.•••.•••/",
       "salida": "HTTP/1.1 200 OK · Server: nginx (firma oculta)",
       "control": "SC-7",
       "resultado": "Portal accesible desde Internet por el puerto 80."

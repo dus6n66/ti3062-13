@@ -126,7 +126,7 @@ ti3062-13/
 | Usuario de aplicación | `app13` |
 | Respaldo | `/respaldos` LUKS · cron diario · RPO 24 h · RTO 4 h |
 
-La IP pública de web-13 se muestra parcialmente enmascarada (`54.83.•••.•••`) en datos, interfaz y PDF. No se almacena completa.
+La IP pública de web-13 se muestra parcialmente enmascarada (`3.94.•••.•••`) en datos, interfaz y PDF. No se almacena completa.
 
 ---
 
