@@ -179,8 +179,8 @@
         const props = doc.getImageProperties(dataUrl);
         let w = Math.min(CW, 168);
         let h = (props.height * w) / props.width;
-        if (h > 100) { h = 100; w = (props.width * h) / props.height; }
-        need(h + 10);
+        if (h > 95) { h = 95; w = (props.width * h) / props.height; }
+        need(h + 6);
         doc.addImage(dataUrl, 'JPEG', M, y, w, h);
         y += h + 3;
         if (caption) {
