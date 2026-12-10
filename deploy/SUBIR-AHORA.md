@@ -71,7 +71,7 @@ sudo bash caso-soc13/scripts/instalar-bd.sh
 
 El script pide una contraseña nueva para `app13` (mínimo 16 caracteres: letras, números, `.`, `_`, `-`). Anótala solo para el paso siguiente. Al final muestra las tablas y los `GRANT` del usuario.
 
-> Si no tienes el `.tar.gz` a mano, usa `dist\caso-soc13.zip` con `unzip`; el `tar.gz` evita depender de `unzip` en bd-13, que no tiene salida a Internet.
+> Si no tienes el `.tar.gz` a mano, usa `dist\caso-soc13.zip` con `unzip`; el `tar.gz` evita depender de `unzip` en bd-13, que en el estado final no debe tener salida a Internet.
 
 ---
 

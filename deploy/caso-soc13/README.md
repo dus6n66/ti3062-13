@@ -16,7 +16,7 @@ Aplicación web dinámica del Proyecto Integrador TI3062, NN 13. Es **independie
 ## Requisitos
 
 - web-13: Ubuntu, Nginx, Python 3, acceso a `bd-13:3306`.
-- bd-13: MariaDB instalada, IP privada `10.13.2.180`, sin salida a Internet en el estado final.
+- bd-13: MariaDB instalada, IP privada `10.13.2.180`, sin IP pública; la salida a Internet de la subred privada quedó pendiente de cerrar (P4 fallida, HL-10).
 - Security Group `sgbd-13`: 3306 solo desde `sg-web-13`.
 - UFW de bd-13: 3306 solo desde `10.13.1.30`.
 

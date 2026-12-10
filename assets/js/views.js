@@ -608,7 +608,7 @@
       '<text x="58" y="125" class="t-small">Ruta 0.0.0.0/0 → IGW-13</text>' +
       '<rect x="370" y="88" width="568" height="318" rx="13" class="net"/>' +
       '<text x="386" y="110" class="t-sub">Subred privada · 10.13.2.0/24</text>' +
-      '<text x="386" y="125" class="t-small">Sin ruta a Internet · sin IP pública</text>' +
+      '<text x="386" y="125" class="t-small">Sin IP pública · salida pendiente de cerrar (HL-10)</text>' +
       '<rect x="62" y="150" width="170" height="98" rx="12" class="box"/>' +
       '<text x="76" y="172" class="t-sub">Internet</text><text x="76" y="188" class="t-small">Usuario / navegador</text>' +
       '<text x="76" y="208" class="t-mono">HTTP :80 / HTTPS :443</text>' +
@@ -630,7 +630,7 @@
       '<path d="M400 199H676V282" class="arrow" marker-end="url(#m-arrow)"/>' +
       '<text x="560" y="192" class="t-small">SSH 22 solo desde administración / bastión</text>' +
       '<rect x="42" y="416" width="896" height="1" fill="none"/>' +
-      '<text x="62" y="428" class="t-red">Sin ruta directa desde Internet hacia bd-13 · sin NAT Gateway · Security Group por referencia de grupo</text>' +
+      '<text x="62" y="428" class="t-red">Sin ruta directa desde Internet hacia bd-13 · salida a Internet pendiente de cerrar (HL-10) · Security Group por referencia de grupo</text>' +
       '</svg></div>';
   }
 
@@ -641,7 +641,7 @@
     const facts = '<div class="fact-grid">' +
       '<div class="fact-card"><div class="fk">VPC</div><div class="fv">10.13.0.0/16</div><div class="fn">VPC-13 · dos subredes</div></div>' +
       '<div class="fact-card"><div class="fk">Subred pública</div><div class="fv">10.13.1.0/24</div><div class="fn">Ruta a IGW-13</div></div>' +
-      '<div class="fact-card"><div class="fk">Subred privada</div><div class="fv">10.13.2.0/24</div><div class="fn">Sin ruta a Internet</div></div>' +
+      '<div class="fact-card"><div class="fk">Subred privada</div><div class="fv">10.13.2.0/24</div><div class="fn">Salida pendiente (HL-10)</div></div>' +
       '<div class="fact-card"><div class="fk">web-13</div><div class="fv">10.13.1.30</div><div class="fn">Nginx · Portal SOC-13</div></div>' +
       '<div class="fact-card"><div class="fk">bd-13</div><div class="fv">10.13.2.180</div><div class="fn">MariaDB · sin IP pública</div></div>' +
       '<div class="fact-card"><div class="fk">Zona</div><div class="fv">' + E(infra.zona || 'us-east-1a') + '</div><div class="fn">Riesgo de zona única asumido</div></div>' +
