@@ -251,7 +251,7 @@
       if (testResults[t.resultado] == null) testResults[t.resultado] = 0;
       testResults[t.resultado] += 1;
     });
-    const testsApproved = testResults['Aprobada'] || 0;
+    const testsApproved = tests.filter(function (t) { return /^Aprobada/.test(t.resultado || ''); }).length;
     const testsFailed = testResults['Fallida'] || 0;
     const testsPending = testResults['Pendiente'] || 0;
     const requiredTests = ['P1', 'P2', 'P3', 'P4'];
