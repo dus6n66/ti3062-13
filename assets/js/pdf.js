@@ -180,7 +180,11 @@
         let w = Math.min(CW, 168);
         let h = (props.height * w) / props.width;
         if (h > 95) { h = 95; w = (props.width * h) / props.height; }
-        need(h + 6);
+        const avail = BOTTOM - y - 8;
+        if (h > avail) {
+          if (avail >= 55) { h = avail; w = (props.width * h) / props.height; }
+          else { doc.addPage(); y = M; }
+        }
         doc.addImage(dataUrl, 'JPEG', M, y, w, h);
         y += h + 3;
         if (caption) {
