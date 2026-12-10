@@ -1425,10 +1425,10 @@ window.SEED_DATA = {
     {
       "id": "HL-09",
       "clasificacion": "Observación",
-      "descripcion": "auditd no registra eventos con la clave sudo_uso y el volumen LUKS de respaldos no quedó adjunto tras el reinicio del laboratorio, por lo que P7, P8 y P4 no pudieron recapturarse el 2026-12-10.",
+      "descripcion": "auditd no registra eventos con la clave sudo_uso y el volumen LUKS de respaldos no quedó adjunto tras el reinicio del laboratorio: P7 y P8 se reejecutaron el 2026-12-10 con resultado aprobado y observación (sin eventos de sudo y sin volumen que montar), y la verificación de LUKS se mantiene desde el 2026-11-27.",
       "requerimiento": "AU-2 / SC-28",
       "control": "AU-2 / AU-12 / SC-28",
-      "accion": "Se conserva la evidencia del 2026-11-27 y se deja constancia de la limitación. Al reanudar el laboratorio se reejecutan las pruebas y se agrega la regla de auditoría para sudo."
+      "accion": "Se registra la brecha: agregar la regla de auditoría para sudo y volver a adjuntar el volumen de respaldos cifrado. Se conserva la evidencia del 2026-11-27 para LUKS y se deja constancia de la limitación."
     },
     {
       "id": "HL-10",
