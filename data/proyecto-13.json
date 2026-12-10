@@ -1429,7 +1429,7 @@
     {
       "pilar": "Integridad",
       "control": "AC-6 / AU-2 / CM-6",
-      "descripcion": "El usuario app13 solo puede SELECT, INSERT y UPDATE; auditd registra cambios en archivos críticos y ejecución de sudo, y la configuración se versiona en scripts. Cualquier alteración no autorizada deja evidencia atribuible a un usuario y puede contrastarse con el respaldo."
+      "descripcion": "El usuario app13 solo puede SELECT, INSERT y UPDATE; auditd registra cambios en archivos críticos (la regla sobre ejecución de sudo quedó pendiente, HL-09), y la configuración se versiona en scripts. Cualquier alteración no autorizada deja evidencia atribuible a un usuario y puede contrastarse con el respaldo."
     },
     {
       "pilar": "Disponibilidad",
@@ -1502,18 +1502,18 @@
   "gobierno": [
     {
       "dimension": "Identidad",
-      "estado": "Cumple",
-      "evidencia": "Tres grupos funcionales con un usuario cada uno, llaves ED25519 por usuario y MFA TOTP para administración (bitácora 2026-11-14 y 2026-11-17)."
+      "estado": "Cumple parcialmente",
+      "evidencia": "admin13 es la unica cuenta habilitada en sshd (AllowUsers) y exige llave ED25519, contrasena y TOTP; app13 se limita a SELECT, INSERT y UPDATE sobre ti3062_13. Las cuentas por rol dev13 y audit13 quedaron definidas en el diseno pero no habilitadas en el estado final (HL-08)."
     },
     {
       "dimension": "Acceso",
-      "estado": "Cumple",
-      "evidencia": "sudoers por comando específico, Security Groups con referencia por grupo y GRANT limitado a ti3062_13; pruebas P3 y P7."
+      "estado": "Cumple parcialmente",
+      "evidencia": "Security Groups con referencia al grupo sg-web-13 y GRANT limitado a ti3062_13 (pruebas P2 y P3); el sudoers conserva ubuntu ALL=(ALL) NOPASSWD:ALL de cloud-init y admin13 opera con sudo pleno, sin comandos acotados (HL-08)."
     },
     {
       "dimension": "Monitoreo",
       "estado": "Cumple parcialmente",
-      "evidencia": "auditd con reglas sobre sudo, /etc/passwd, /etc/sudoers y sshd_config. Sin CloudTrail por restricción de la cuenta Academy (hallazgo HL-03)."
+      "evidencia": "auditd esta activo, pero en el estado final no hay regla sobre sudo: ausearch -k sudo_uso no devuelve eventos (HL-09). Sin CloudTrail por restriccion de la cuenta Academy (HL-03)."
     },
     {
       "dimension": "Continuidad",
@@ -1522,8 +1522,8 @@
     },
     {
       "dimension": "Respaldo",
-      "estado": "Cumple",
-      "evidencia": "Cron 02:00 con retención de 14 días, salida cifrada con GPG y volumen LUKS en /respaldos (prueba P8)."
+      "estado": "Cumple parcialmente",
+      "evidencia": "Cron 02:00 con retencion de 14 dias y salida cifrada con GPG; el volumen LUKS en /respaldos quedo cerrado y sin adjuntar tras el reinicio del laboratorio (P8 y HL-09)."
     }
   ],
   "mejoras": [
